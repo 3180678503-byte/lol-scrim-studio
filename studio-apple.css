@@ -1,8 +1,14 @@
 /* Scrim Studio / broadcast desk. Presentation layer only. */
+@font-face {
+  font-family:"Scrim Sans SC";
+  src:url("assets/fonts/scrim-sans-sc.woff2") format("woff2");
+  font-style:normal;font-weight:400 800;font-display:swap;
+  unicode-range:U+00B7,U+2014,U+3000-303F,U+3400-9FFF,U+FF00-FFEF;
+}
 :root {
   --bg:#101114; --panel:#191b20; --panel2:#22252d; --line:#30343d;
   --text:#f1f3f8; --muted:#acb2c1; --lime:#dfefab; --blue:#96c7ff; --red:#ffa5a6;
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","PingFang TC","Scrim Sans SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   --desk-max:1280px; --desk-gutter:clamp(16px,3.4vw,44px);
   --desk-accent:#dfefab; --desk-focus:#c4dcff;
 }
@@ -150,3 +156,11 @@ main > .hero > .primary { justify-self:end; border-radius:10px; }
 }
 #content .awards-entry:hover {background:#2a3125;border-color:#78865a}
 @media(max-width:690px) {.navigation > nav a.moments-entry {min-height:44px}}
+
+/* Polish Chinese spacing without changing geometry or the controls. */
+:is(button,input,select,textarea) {font-family:var(--font)}
+body {font-synthesis:style}
+main > :is(.hero,.prediction-hero) h1 {font-weight:720;letter-spacing:-.031em}
+h2,.section-head h3 {font-weight:680;letter-spacing:-.016em}
+.navigation > nav button,.prediction-tabs button {font-weight:600}
+:is(.series-score,.kpi strong,.table-wrap,.prediction-match time) {font-variant-numeric:tabular-nums lining-nums}
